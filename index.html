@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster - Gerenciador de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>TaskMaster</h1>
+            <div class="user-info">
+                <span>Bem-vindo, Usuário!</span>
+                <div class="theme-toggle" onclick="toggleTheme()">🌙</div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <aside class="sidebar">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalTasks">0</span>
+                        <span class="stat-label">Total</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="completedTasks">0</span>
+                        <span class="stat-label">Concluídas</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="pendingTasks">0</span>
+                        <span class="stat-label">Pendentes</span>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <h3>Filtros</h3>
+                    <button class="filter-btn active" data-filter="all">Todas</button>
+                    <button class="filter-btn" data-filter="pending">Pendentes</button>
+                    <button class="filter-btn" data-filter="completed">Concluídas</button>
+                    <button class="filter-btn" data-filter="high">Alta Prioridade</button>
+                </div>
+
+                <div class="categories">
+                    <h3>Categorias</h3>
+                    <div class="category-list" id="categoryList">
+                        <div class="category-item" data-category="trabalho">
+                            <span class="category-color" style="background: #ff6b6b;"></span>
+                            Trabalho
+                        </div>
+                        <div class="category-item" data-category="pessoal">
+                            <span class="category-color" style="background: #4ecdc4;"></span>
+                            Pessoal
+                        </div>
+                        <div class="category-item" data-category="estudos">
+                            <span class="category-color" style="background: #45b7d1;"></span>
+                            Estudos
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="task-section">
+                <div class="task-header">
+                    <h2>Minhas Tarefas</h2>
+                    <button class="btn-primary" onclick="openTaskModal()">+ Nova Tarefa</button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Buscar tarefas..." onkeyup="searchTasks()">
+                    <div class="sort-options">
+                        <select id="sortSelect" onchange="sortTasks()">
+                            <option value="date">Data de Criação</option>
+                            <option value="priority">Prioridade</option>
+                            <option value="deadline">Prazo</option>
+                            <option value="alphabetical">Alfabética</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="task-list" id="taskList">
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Nova Tarefa</h3>
+                <span class="close" onclick="closeTaskModal()">&times;</span>
+            </div>
+            <form id="taskForm" onsubmit="saveTask(event)">
+                <div class="form-group">
+                    <label for="taskTitle">Título da Tarefa</label>
+                    <input type="text" id="taskTitle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="taskDescription">Descrição</label>
+                    <textarea id="taskDescription" rows="3"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskCategory">Categoria</label>
+                        <select id="taskCategory">
+                            <option value="trabalho">Trabalho</option>
+                            <option value="pessoal">Pessoal</option>
+                            <option value="estudos">Estudos</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskPriority">Prioridade</label>
+                        <select id="taskPriority">
+                            <option value="low">Baixa</option>
+                            <option value="medium">Média</option>
+                            <option value="high">Alta</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="taskDeadline">Prazo</label>
+                    <input type="datetime-local" id="taskDeadline">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeTaskModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
